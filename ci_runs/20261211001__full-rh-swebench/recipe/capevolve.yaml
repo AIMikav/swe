@@ -1,0 +1,31 @@
+# rh-swe-bench + GLM 5.3 — AGENT-MODE duplicate of run_rh-swebench-glm53-2.
+# Same seed capability, same 119-task no-holdout split (train=val=test, ids from
+# the prior run's splits.json via HARBOR_TASK_IDS), same GLM 5.3 target+optimizer,
+# same gate and budgets. Changes ONLY: orchestration_mode agent + agent-optimize,
+# and reuse_baseline (copies the prior run's splits/baseline/seed/val rollouts so
+# the ~18h seed eval is skipped; test seal stays unused until our own finalize).
+capabilities:       [skill-package, system-prompt]
+capability_path:    seed_capability
+actions:            [edit]
+optimizer_skill:    claude-code
+optimizer_model:    rits/zai-org/glm-5-3   # GLM 5.3 via gateway — no Claude anywhere in the pipeline
+# 40 was too tight for GLM 5.3 (v2 iter 1 burned all 40 turns mid-analysis and
+# the CLI exited 1 on max_turns — the same failure mode Opus hit 8x). GLM turns
+# are cheap/fast, so raise the cap and let sessions conclude.
+optimizer_max_turns: 100
+optimizer_usd_per_iter: 10.0
+algorithm_skill:    agent-optimize
+orchestration_mode: agent
+reuse_baseline:     /Users/avalappi/Documents/ET/ACE/cap-evolve/.capevolve/run_rh-swebench-glm53-2
+dataset_source:     adapter
+split_train:        1.0
+split_val:          1.0
+split_test:         1.0
+num_trials:         1
+gate_mode:          paired
+gate_k_se:          1.0
+max_iterations:     10
+stall:              5
+max_usd:            3000.0
+max_optimizer_usd:  100.0
+store:              git

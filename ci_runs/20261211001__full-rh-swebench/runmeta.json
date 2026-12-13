@@ -1,0 +1,20 @@
+{
+  "run_id": 20261211001,
+  "bench": "rh-swebench",
+  "tier": "full",
+  "event": "manual",
+  "source": "hand-published agent-mode experiment (orchestration_mode: agent, run_agentopt-glm53 finalized on a local Mac; not a CI run)",
+  "pr": null,
+  "branch": "add/epic-creator-from-history",
+  "sha": "4171bf1ad",
+  "date": "2026-12-11T14:21:12Z",
+  "iterations": 1,
+  "trials": 1,
+  "agent_model": "rits/zai-org/glm-5-3",
+  "optimizer_model": "rits/zai-org/glm-5-3",
+  "gate_k_se": 1.0,
+  "warm_seed": false,
+  "conclusion": "success",
+  "schema": 1,
+  "note": "Agent-mode (agent-optimize) vs hill-climb A/B on rh-swebench, GLM 5.3 target+optimizer. One iteration, one promoted candidate (cand_0001: never-create-test-files policy edit fixing verifier test-patch collisions). Sealed on the disjoint 119-task test partition: base 0.8785 (seed, reused from run_rh-swebench-glm53-2 on the same partition) to opt 0.9623, +0.084 held-out. Hill-climb comparison run: 10 iterations, 0 promotions, seed 0.8785. Costs unmetered on the EnMaaS gateway."
+}
